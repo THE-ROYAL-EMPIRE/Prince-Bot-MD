@@ -563,7 +563,7 @@ async function handleCommand(
     return reply(
       sock,
       message,
-      "❌ Make KING BOT an admin first."
+      "❌ Make PRINCE BOT an admin first."
     );
   }
 
@@ -576,7 +576,7 @@ async function handleCommand(
   try {
 
     // Give every command a branded socket so direct text replies and
-    // media captions use the same King Bot frame as the reply() helper.
+    // media captions use the same Prince Bot frame as the reply() helper.
     const commandSock = new Proxy(sock, {
       get(target, property) {
         if (property === "sendMessage") {
@@ -665,10 +665,10 @@ async function handleCommand(
 
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   START KING BOT
+   START PRINCE BOT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-async function startKING BOT() {
+async function startPRINCE BOT() {
 
   console.log("");
   console.log(
@@ -801,7 +801,7 @@ async function startKING BOT() {
         try {
           await sock.rejectCall(call.id, call.from);
           await sock.sendMessage(call.from, {
-            text: "📵 King Bot does not accept WhatsApp calls. Please send a message instead."
+            text: "📵 Prince Bot does not accept WhatsApp calls. Please send a message instead."
           });
         } catch (error) {
           console.log("⚠️ Could not reject call:", error?.message || error);
@@ -899,7 +899,7 @@ async function startKING BOT() {
                 const number = remoteJid.split("@")[0].replace(/[^0-9]/g, "");
                 settings.bulkOptIns = (settings.bulkOptIns || []).filter(value => value !== number);
                 saveSettings(settings);
-                await sock.sendMessage(remoteJid, { text: "You have been opted out of King Bot bulk messages. No further bulk messages will be sent to this number." });
+                await sock.sendMessage(remoteJid, { text: "You have been opted out of Prince Bot bulk messages. No further bulk messages will be sent to this number." });
               }
             }
           } catch (error) { console.log("History incoming log error:", error?.message || error); }
@@ -1012,7 +1012,7 @@ async function startKING BOT() {
 
         console.log("");
         console.log(
-          "✅ KING BOT MD CONNECTED"
+          "✅ PRINCE BOT MD CONNECTED"
         );
         console.log(
           `🌐 Mode: ${settings.mode}`
@@ -1101,7 +1101,7 @@ async function startKING BOT() {
 
               try {
 
-                await startKING BOT();
+                await startPRINCE BOT();
 
               } catch (error) {
 
@@ -1175,14 +1175,14 @@ async function boot() {
 
 
   console.log(
-    "🧩 Loading KING BOT plugins..."
+    "🧩 Loading PRINCE BOT plugins..."
   );
 
 
   await loadPlugins();
 
 
-  await startKING BOT();
+  await startPRINCE BOT();
 
 }
 
@@ -1191,7 +1191,7 @@ boot().catch(
   error => {
 
     console.error(
-      "❌ KING BOT STARTUP FAILED:",
+      "❌ PRINCE BOT STARTUP FAILED:",
       error
     );
 
