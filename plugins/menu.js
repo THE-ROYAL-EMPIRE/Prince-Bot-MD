@@ -2,7 +2,7 @@ import { registerCommand } from "../lib/command.js";
 import { settings, saveSettings } from "../lib/database.js";
 import { config } from "../config.js";
 
-const FULL_MENU = String.raw`୨ৎ PRINCE BOT ♡
+const FULL_MENU = String.raw`୨ৎ PRINCESS BOT ♡
 ━━━━━━━━━━━━━━━━━━━━
 ROYAL EMPIRE • COMMAND MENU
 
@@ -100,7 +100,7 @@ ROYAL EMPIRE • COMMAND MENU
 ┃ .dare
 
 ━━━━━━━━━━━━━━━━━━━━
-PRINCE BOT ♡ • ROYAL EMPIRE`;
+PRINCESS BOT ♡ • ROYAL EMPIRE`;
 
 function styleCommandList(text) {
   const styled = value => Array.from(String(value)).map(char => {
@@ -127,7 +127,7 @@ function menuText(message, sock) {
   const host = process.env.PTERODACTYL ? "Pterodactyl" : process.env.RAILWAY_ENVIRONMENT ? "Railway" : "Node.js";
   const values = {
     VERSION: config.VERSION || "3.0.0",
-    BOTNAME: settings.botName || config.BOT_NAME || "PRINCE BOT",
+    BOTNAME: settings.botName || config.BOT_NAME || "PRINCESS BOT",
     OWNER: config.OWNER_NUMBER || "Not set",
     BOT: botNumber,
     RUNTIME: runtime(),
@@ -142,7 +142,7 @@ function menuText(message, sock) {
 
 async function sendMenu(sock, message, caption) {
   const jid = message.key.remoteJid;
-  const menuImage = settings.menuImage || "https://raw.githubusercontent.com/THE-ROYAL-EMPIRE/Black-Beast-MD-Bot/main/assets/menu.jpg";
+  const menuImage = settings.menuImage || "https://raw.githubusercontent.com/THE-ROYAL-EMPIRE/Prince-Bot-MD/main/assets/menu.jpg";
   if (menuImage) {
     try {
       await sock.sendMessage(jid, { image: { url: menuImage }, caption }, { quoted: message });
@@ -169,7 +169,7 @@ registerCommand({
   description: "Show a shorter {{BOTNAME}} menu"
 }, async ({ sock, message }) => {
   const prefix = settings.prefix || config.PREFIX || ".";
-  const shortMenu = `♛ 🦁 𝑲𝑰𝑵𝑮 𝑩𝑶𝑻 — 𝑹𝑶𝒀𝑨𝑳 𝑸𝑼𝑰𝑪𝑲 𝑴𝑬𝑵𝑼
+  const shortMenu = `♛ 🦁 𝑷𝑹𝑰𝑵𝑪𝑬𝑺𝑺 𝑩𝑶𝑻 — 𝑹𝑶𝒀𝑨𝑳 𝑸𝑼𝑰𝑪𝑲 𝑴𝑬𝑵𝑼
 
 ♛ 𝐁𝐎𝐓
 ┃ \${prefix}menu
@@ -207,8 +207,8 @@ registerCommand({
 ┃ \${prefix}imagine
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚔️ 𝑹𝒐𝒚𝒂𝒍 𝑶𝒘𝒏𝒆𝒓: 𝑴𝒚 𝑳𝒐𝒓𝒅 👑`;
-  await sendMenu(sock, message, shortMenu.replace(/\{\{BOTNAME\}\}/g, settings.botName || config.BOT_NAME || "PRINCE BOT"));
+୨ৎ PRINCESS BOT ♡ • ROYAL EMPIRE`;
+  await sendMenu(sock, message, shortMenu.replace(/\{\{BOTNAME\}\}/g, settings.botName || config.BOT_NAME || "PRINCESS BOT"));
 });
 
 registerCommand({
