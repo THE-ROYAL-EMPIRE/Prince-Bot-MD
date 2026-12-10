@@ -22,7 +22,7 @@ import {
   isOwner,
   normalizeNumber,
   reply,
-  formatKingBotText
+  formatPrinceBotText
 } from "./lib/message.js";
 
 import {
@@ -563,7 +563,7 @@ async function handleCommand(
     return reply(
       sock,
       message,
-      "❌ Make PRINCE BOT an admin first."
+      "❌ Make PRINCESS BOT an admin first."
     );
   }
 
@@ -587,10 +587,10 @@ async function handleCommand(
 
             const brandedPayload = { ...payload };
             if (typeof brandedPayload.text === "string") {
-              brandedPayload.text = formatKingBotText(brandedPayload.text);
+              brandedPayload.text = formatPrinceBotText(brandedPayload.text);
             }
             if (typeof brandedPayload.caption === "string") {
-              brandedPayload.caption = formatKingBotText(brandedPayload.caption);
+              brandedPayload.caption = formatPrinceBotText(brandedPayload.caption);
             }
             return target.sendMessage(chatJid, brandedPayload, options);
           };
@@ -665,10 +665,10 @@ async function handleCommand(
 
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   START PRINCE BOT
+   START PRINCESS BOT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-async function startPRINCE BOT() {
+async function startPrinceBot() {
 
   console.log("");
   console.log(
@@ -697,8 +697,8 @@ async function startPRINCE BOT() {
     let outgoing = payload;
     if (payload && typeof payload === "object") {
       outgoing = { ...payload };
-      if (typeof outgoing.text === "string") outgoing.text = formatKingBotText(outgoing.text);
-      if (typeof outgoing.caption === "string") outgoing.caption = formatKingBotText(outgoing.caption);
+      if (typeof outgoing.text === "string") outgoing.text = formatPrinceBotText(outgoing.text);
+      if (typeof outgoing.caption === "string") outgoing.caption = formatPrinceBotText(outgoing.caption);
     }
     const result = await originalSendMessage(jid, outgoing, options);
     try { const bodyText = outgoing?.text || outgoing?.caption || ""; if (jid?.endsWith("@s.whatsapp.net") && result?.key?.id) recordChatMessage({ jid, direction: "sent", timestamp: Date.now(), id: result.key.id, text: bodyText }); }
@@ -829,7 +829,7 @@ async function startPRINCE BOT() {
           .replace(/\\{user\\}/gi, "@" + number)
           .replace(/\\{group\\}/gi, groupName);
         await sock.sendMessage(update.id, {
-          text: formatKingBotText(rendered),
+          text: formatPrinceBotText(rendered),
           mentions: [participant]
         });
       }
@@ -1012,7 +1012,7 @@ async function startPRINCE BOT() {
 
         console.log("");
         console.log(
-          "✅ PRINCE BOT MD CONNECTED"
+          "✅ PRINCESS BOT MD CONNECTED"
         );
         console.log(
           `🌐 Mode: ${settings.mode}`
@@ -1101,7 +1101,7 @@ async function startPRINCE BOT() {
 
               try {
 
-                await startPRINCE BOT();
+                await startPrinceBot();
 
               } catch (error) {
 
@@ -1175,14 +1175,14 @@ async function boot() {
 
 
   console.log(
-    "🧩 Loading PRINCE BOT plugins..."
+    "🧩 Loading PRINCESS BOT plugins..."
   );
 
 
   await loadPlugins();
 
 
-  await startPRINCE BOT();
+  await startPrinceBot();
 
 }
 
@@ -1191,7 +1191,7 @@ boot().catch(
   error => {
 
     console.error(
-      "❌ PRINCE BOT STARTUP FAILED:",
+      "❌ PRINCESS BOT STARTUP FAILED:",
       error
     );
 
